@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Sabira</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, #fff7f9, #ffffff);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 460px;
+  padding: 30px 26px;
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+  text-align: center;
+  position: relative;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+#prank h3 {
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+}
+
+button {
+  padding: 10px 22px;
+  border-radius: 24px;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff6b81;
+  color: white;
+}
+
+.no {
+  background: #bbb;
+  color: white;
+  position: absolute;
+}
+
+#message {
+  display: none;
+  margin-top: 20px;
+}
+
+p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.end {
+  margin-top: 20px;
+  font-style: italic;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="box">
+  <h1>Hey Sabira 🤍</h1>
+
+  <!-- PRANK -->
+  <div id="prank">
+    <h3>Do you want to see something special?</h3>
+    <button class="yes" onclick="showMessage()">Yes 🙂</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No 😅</button>
+  </div>
+
+  <!-- REAL MESSAGE -->
+  <div id="message">
+    <p>
+      I wanted to do something a little unexpected,
+      but also say something clearly.
+    </p>
+
+    <p>
+      You matter to me.
+      Not casually.
+      Not as a joke.
+    </p>
+
+    <p>
+      What I feel for you is real,
+      and I don’t take you lightly.
+    </p>
+
+    <p class="end">
+      I just wanted you to know that.
+    </p>
+  </div>
+</div>
+
+<script>
+function moveNo() {
+  const box = document.getElementById("box");
+  const btn = document.getElementById("noBtn");
+
+  const maxX = box.clientWidth - btn.clientWidth;
+  const maxY = box.clientHeight - btn.clientHeight;
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+}
+
+function showMessage() {
+  document.getElementById("prank").style.display = "none";
+  document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
